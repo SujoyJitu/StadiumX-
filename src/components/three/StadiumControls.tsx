@@ -12,5 +12,5 @@ export default function StadiumControls({ controlsRef }: { controlsRef: React.Re
     camera.lookAt(0, 4, 0);
   }, [camera]);
 
-  return <OrbitControls ref={controlsRef} makeDefault target={[0, 4, 0]} enableDamping dampingFactor={0.08} minDistance={27} maxDistance={92} minPolarAngle={0.18} maxPolarAngle={1.42} rotateSpeed={0.65} zoomSpeed={0.8} />;
+  return <OrbitControls ref={controlsRef} makeDefault target={[0, 4, 0]} enableDamping dampingFactor={0.08} minDistance={8} maxDistance={110} minPolarAngle={0.12} maxPolarAngle={1.48} rotateSpeed={0.65} zoomSpeed={0.8} />;
 }

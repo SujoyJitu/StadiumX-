@@ -3,6 +3,7 @@ import * as THREE from "three";
 
 const standLength = 52;
 const standDepth = 17;
+export type SeatRecord = { id: string; stand: "North" | "South" | "East" | "West"; block: string; row: number; seat: number; position: [number, number, number]; rotation: number; available: boolean };
 
 function Stand({ end = false, z = 0, x = 0 }: { end?: boolean; z?: number; x?: number }) {
   const count = end ? 12 * 28 : 12 * 42;
@@ -10,7 +11,7 @@ function Stand({ end = false, z = 0, x = 0 }: { end?: boolean; z?: number; x?: n
     const positions = new Float32Array(count * 3);
     const rotations = new Float32Array(count);
     const colors = new Float32Array(count * 3);
-    const palette = [new THREE.Color("#315f91"), new THREE.Color("#3972aa"), new THREE.Color("#d8e7f5"), new THREE.Color("#244d79"), new THREE.Color("#5c85ae")];
+    const palette = [new THREE.Color("#174e82"), new THREE.Color("#23689d"), new THREE.Color("#d8e7f5"), new THREE.Color("#123e6c"), new THREE.Color("#407daa")];
     let i = 0;
     for (let row = 0; row < 12; row++) {
       const t = row / 11;
@@ -31,7 +32,7 @@ function Stand({ end = false, z = 0, x = 0 }: { end?: boolean; z?: number; x?: n
           positions[idx + 2] = z + along;
           rotations[i] = x < 0 ? Math.PI / 2 : -Math.PI / 2;
         }
-        const color = palette[Math.floor(Math.random() * palette.length)];
+        const color = palette[(row * 17 + seat * 13 + Math.floor((seat + row) / 7)) % palette.length];
         colors[idx] = color.r; colors[idx + 1] = color.g; colors[idx + 2] = color.b;
         i++;
       }
@@ -88,18 +89,24 @@ export default function StadiumModel() {
   return (
     <group>
       <mesh position={[0, -0.5, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[160, 160]} /><meshStandardMaterial color="#111d2a" roughness={1} /></mesh>
-      <mesh position={[0, 0, 0]} receiveShadow><boxGeometry args={[68, 0.55, 46]} /><meshStandardMaterial color="#293c4a" roughness={0.95} /></mesh>
+      <mesh position={[0, -0.05, 0]} receiveShadow><boxGeometry args={[68, 0.55, 46]} /><meshStandardMaterial color="#293c4a" roughness={0.95} /></mesh>
+      <mesh position={[0, 0.31, 0]} receiveShadow><boxGeometry args={[105, 0.1, 68]} /><meshStandardMaterial color="#5e6570" roughness={0.94} /></mesh>
       <mesh position={[0, 0.31, 0]} receiveShadow><boxGeometry args={[54, 0.12, 34]} /><meshStandardMaterial color="#458651" roughness={0.96} /></mesh>
       {Array.from({ length: 10 }, (_, i) => <mesh key={i} position={[0, 0.375, -15.3 + i * 3.4]}><boxGeometry args={[53.8, 0.012, 3.4]} /><meshStandardMaterial color={i % 2 ? "#4c9258" : "#43834e"} roughness={1} /></mesh>)}
       <mesh position={[0, 0.39, 0]}><boxGeometry args={[0.12, 0.015, 33.6]} /><meshBasicMaterial color="#eff7ec" /></mesh>
       <mesh position={[0, 0.4, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[4.8, 4.92, 64]} /><meshBasicMaterial color="#eff7ec" side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, 0.4, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.18, 24]} /><meshBasicMaterial color="#eff7ec" side={THREE.DoubleSide} /></mesh>
+      {[-1,1].map((s)=><group key={`markings-${s}`}>
+        <mesh position={[s*25.8,0.4,0]}><boxGeometry args={[2.35,0.015,23.8]}/><meshBasicMaterial color="#eff7ec"/></mesh>
+        <mesh position={[s*26.5,0.4,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[0.72,0.85,32]}/><meshBasicMaterial color="#eff7ec" side={THREE.DoubleSide}/></mesh>
+      </group>)}
       {[-1, 1].map((s) => <group key={s}>
         <mesh position={[s * 20.5, 0.4, 0]}><boxGeometry args={[13, 0.015, 23.8]} /><meshBasicMaterial color="#eff7ec" wireframe /></mesh>
         <mesh position={[s * 25.8, 0.4, 0]}><boxGeometry args={[2.35, 0.015, 10.8]} /><meshBasicMaterial color="#eff7ec" wireframe /></mesh>
         <mesh position={[s * 26.5, 0.4, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.72, 0.85, 32]} /><meshBasicMaterial color="#eff7ec" side={THREE.DoubleSide} /></mesh>
       </group>)}
       <Goal z={-17.2} /><Goal z={17.2} />
+      {[-1,1].map(s=><mesh key={`board-${s}`} position={[0,0.95,s*19.2]}><boxGeometry args={[53,0.82,0.28]}/><meshStandardMaterial color={s<0?"#155eef":"#17a879"} emissive={s<0?"#062d87":"#064d35"} emissiveIntensity={0.35} roughness={0.42}/></mesh>)}
       <Stand x={-1} /><Stand x={1} /><Stand end z={-1} /><Stand end z={1} />
       {[-1, 1].map((sx) => [-1, 1].map((sz) => <group key={`${sx}-${sz}`} position={[sx * 32, 0, sz * 24]}>
         <mesh position={[0, 14, 0]}><cylinderGeometry args={[0.42, 0.7, 28, 8]} /><meshStandardMaterial color="#647687" metalness={0.72} roughness={0.3} /></mesh>
