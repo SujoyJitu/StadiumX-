@@ -10,7 +10,7 @@ import { useStadiumStore } from "@/stores/useStadiumStore";
 import { stadiumStands } from "@/data/stadiumSections";
 import { Vector3 } from "three";
 
-type CameraGoal = { position: Vector3; target: Vector3 };
+type CameraGoal = { position: Vector3; target: Vector3; transitioning: boolean };
 
 export default function StadiumScene({ controlsRef }: { controlsRef: React.RefObject<OrbitControlsImpl | null> }) {
   const [night, setNight] = useState(true);
@@ -18,7 +18,7 @@ export default function StadiumScene({ controlsRef }: { controlsRef: React.RefOb
   const selectedSectionId = useStadiumStore((state) => state.selectedSectionId);
   const selectStand = useStadiumStore((state) => state.selectStand);
   const selectSection = useStadiumStore((state) => state.selectSection);
-  const cameraGoal = useRef<CameraGoal>({ position: new Vector3(39, 31, 45), target: new Vector3(0, 4, 0) });
+  const cameraGoal = useRef<CameraGoal>({ position: new Vector3(39, 31, 45), target: new Vector3(0, 4, 0), transitioning: false });
   const internal = useRef<OrbitControlsImpl>(null);
   const ref = controlsRef ?? internal;
   const selectedStand = stadiumStands.find((item) => item.id === selectedStandId) ?? null;
@@ -34,6 +34,7 @@ export default function StadiumScene({ controlsRef }: { controlsRef: React.RefOb
     const [x, y, z] = points[value];
     cameraGoal.current.target.set(0, 4, 0);
     cameraGoal.current.position.set(x, y, z);
+    cameraGoal.current.transitioning = true;
   };
   const focusSection = (sectionId: string) => {
     const section = selectedStand?.sections.find((item) => item.id === sectionId);
@@ -41,6 +42,7 @@ export default function StadiumScene({ controlsRef }: { controlsRef: React.RefOb
     selectSection(section.id);
     cameraGoal.current.position.set(...section.cameraFocus.position);
     cameraGoal.current.target.set(...section.cameraFocus.target);
+    cameraGoal.current.transitioning = true;
   };
   return <>
     <div className="scene-toolbar">

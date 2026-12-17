@@ -1,5 +1,7 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { sampleSeats } from "@/data/seats";
+import { useStadiumStore } from "@/stores/useStadiumStore";
 
 const standLength = 52;
 const standDepth = 17;
@@ -39,10 +41,11 @@ function Stand({ end = false, z = 0, x = 0 }: { end?: boolean; z?: number; x?: n
     }
     return { positions, rotations, colors };
   }, [count, end, x, z]);
+  const standId = end ? (z < 0 ? "North" : "South") : (x < 0 ? "West" : "East");
 
   return (
     <>
-      <SeatInstances positions={positions} rotations={rotations} colors={colors} count={count} />
+      <SeatInstances positions={positions} rotations={rotations} colors={colors} count={count} standId={standId} />
       {Array.from({ length: 12 }, (_, row) => {
         const d = 13 + (row / 11) * standDepth;
         const y = 1.8 + row * 0.72;
@@ -55,8 +58,18 @@ function Stand({ end = false, z = 0, x = 0 }: { end?: boolean; z?: number; x?: n
   );
 }
 
-function SeatInstances({ positions, rotations, colors, count }: { positions: Float32Array; rotations: Float32Array; colors: Float32Array; count: number }) {
-  const ref = (instance: THREE.InstancedMesh | null) => {
+function SeatInstances({ positions, rotations, colors, count, standId }: { positions: Float32Array; rotations: Float32Array; colors: Float32Array; count: number; standId: string }) {
+  const instanceRef = useRef<THREE.InstancedMesh>(null);
+  const selectedSeatId = useStadiumStore((state) => state.selectedSeatId);
+  const selectSeat = useStadiumStore((state) => state.selectSeat);
+  const seatsByInstance = useMemo(() => new Map(
+    sampleSeats.filter((seat) => seat.standId === standId).map((seat) => [seat.geometryInstanceIndex, seat]),
+  ), [standId]);
+  const geometry = useMemo(() => new THREE.BoxGeometry(0.44, 0.35, 0.34), []);
+  const material = useMemo(() => new THREE.MeshStandardMaterial({ roughness: 0.78 }), []);
+
+  useEffect(() => {
+    const instance = instanceRef.current;
     if (!instance) return;
     const dummy = new THREE.Object3D();
     for (let i = 0; i < count; i++) {
@@ -64,12 +77,39 @@ function SeatInstances({ positions, rotations, colors, count }: { positions: Flo
       dummy.rotation.y = rotations[i];
       dummy.updateMatrix();
       instance.setMatrixAt(i, dummy.matrix);
-      instance.setColorAt(i, new THREE.Color(colors[i * 3], colors[i * 3 + 1], colors[i * 3 + 2]));
     }
     instance.instanceMatrix.needsUpdate = true;
-  };
-  const instance = useMemo(() => new THREE.InstancedMesh(new THREE.BoxGeometry(0.44, 0.35, 0.34), new THREE.MeshStandardMaterial({ roughness: 0.78, vertexColors: true }), count), [count]);
-  return <primitive object={instance} ref={ref} />;
+    instance.computeBoundingSphere();
+  }, [count, positions, rotations]);
+
+  useEffect(() => {
+    const instance = instanceRef.current;
+    if (!instance) return;
+    for (let i = 0; i < count; i++) {
+      const seat = seatsByInstance.get(i);
+      const color = seat?.status === "unavailable"
+        ? new THREE.Color("#8b929d")
+        : seat?.id === selectedSeatId
+          ? new THREE.Color("#155eef")
+          : new THREE.Color(colors[i * 3], colors[i * 3 + 1], colors[i * 3 + 2]);
+      instance.setColorAt(i, color);
+    }
+    if (instance.instanceColor) instance.instanceColor.needsUpdate = true;
+  }, [colors, count, seatsByInstance, selectedSeatId]);
+
+  return <instancedMesh
+    ref={instanceRef}
+    args={[geometry, material, count]}
+    onClick={(event) => {
+      event.stopPropagation();
+      const instanceId = event.instanceId ?? event.intersections.find((hit) => hit.object === instanceRef.current)?.instanceId;
+      if (instanceId === undefined) return;
+      const seat = seatsByInstance.get(instanceId);
+      if (seat) selectSeat(seat);
+    }}
+    onPointerOver={() => { document.body.style.cursor = "pointer"; }}
+    onPointerOut={() => { document.body.style.cursor = ""; }}
+  />;
 }
 
 function Goal({ z }: { z: number }) {

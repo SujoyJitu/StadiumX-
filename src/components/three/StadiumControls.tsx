@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { Vector3 } from "three";
 
-type CameraGoalRef = { current: { position: Vector3; target: Vector3 } };
+type CameraGoalRef = { current: { position: Vector3; target: Vector3; transitioning: boolean } };
 
 export default function StadiumControls({ controlsRef, cameraGoal }: { controlsRef: React.RefObject<OrbitControlsImpl | null>; cameraGoal: CameraGoalRef }) {
   const { camera } = useThree();
@@ -17,10 +17,15 @@ export default function StadiumControls({ controlsRef, cameraGoal }: { controlsR
 
   useFrame((_, delta) => {
     const controls = controlsRef.current;
-    if (!controls) return;
+    if (!controls || !cameraGoal.current.transitioning) return;
     const amount = 1 - Math.exp(-5 * delta);
     camera.position.lerp(cameraGoal.current.position, amount);
     controls.target.lerp(cameraGoal.current.target, amount);
+    if (camera.position.distanceTo(cameraGoal.current.position) < 0.04 && controls.target.distanceTo(cameraGoal.current.target) < 0.04) {
+      camera.position.copy(cameraGoal.current.position);
+      controls.target.copy(cameraGoal.current.target);
+      cameraGoal.current.transitioning = false;
+    }
     controls.update();
   });
 

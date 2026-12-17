@@ -8,6 +8,7 @@ type StadiumSelectionState = {
   selectStand: (standId: string | null) => void;
   selectSection: (sectionId: string | null) => void;
   selectSeat: (seat: Pick<Seat, "id" | "status"> | null) => void;
+  clearSeatSelection: () => void;
   clearSelection: () => void;
 };
 
@@ -39,5 +40,6 @@ export const useStadiumStore = create<StadiumSelectionState>((set) => ({
     if (!seat || seat.status === "unavailable") return;
     set({ selectedSeatId: seat.id });
   },
+  clearSeatSelection: () => set({ selectedSeatId: null }),
   clearSelection: () => set(initialSelection),
 }));

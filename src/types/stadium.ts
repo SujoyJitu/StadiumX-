@@ -38,6 +38,8 @@ export type Seat = {
   seatNumber: number;
   status: SeatStatus;
   price: number;
+  geometryInstanceIndex: number;
+  rotation: number;
   position: {
     x: number;
     y: number;
