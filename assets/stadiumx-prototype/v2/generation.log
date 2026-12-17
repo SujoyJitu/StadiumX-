@@ -1,0 +1,9 @@
+2026-12-17T16:58:06 V2 start
+2026-12-17T16:58:07 72 individual contoured seats created with linked base, pan and mount meshes
+2026-12-17T16:58:09 Walkway, aisle, handrails, roof trusses, LED and pitch complete
+2026-12-17T16:58:09 SCENE_SAVED 173353 bytes before rendering
+2026-12-17T16:58:14 CUDA_DEVICE NVIDIA GeForce RTX 2050
+2026-12-17T16:58:32 CUDA_RENDER_OK stadiumx_v2_front.png
+2026-12-17T16:58:43 CUDA_RENDER_OK stadiumx_v2_wide.png
+2026-12-17T16:58:43 BLEND_SAVED_AFTER_RENDER
+2026-12-17T16:58:46 GLB_EXPORT_OK 3861232 bytes

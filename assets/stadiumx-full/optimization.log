@@ -1,0 +1,12 @@
+2026-12-17T17:10:58 +0.0s Stand construction start
+2026-12-17T17:10:58 +0.0s Tier construction start
+2026-12-17T17:10:59 +0.2s Tier 1 complete; seat instances accumulated=432
+2026-12-17T17:10:59 +0.4s Tier 2 complete; seat instances accumulated=864
+2026-12-17T17:10:59 +0.5s Tier 3 complete; seat instances accumulated=1296
+2026-12-17T17:10:59 +0.9s Seat geometry generation complete; vertices=72576 faces=54432
+2026-12-17T17:10:59 +0.9s Roof generation start
+2026-12-17T17:10:59 +0.9s Crowd generation start
+2026-12-17T17:10:59 +1.0s Crowd generation complete (500 low-poly silhouettes batched)
+2026-12-17T17:11:00 +1.5s Blender save complete: 1533237 bytes; objects=261; mesh datablocks=258; vertices=79048; polygons=59070; seats=1296; memory metric unavailable on this platform
+2026-12-17T17:11:02 +3.9s CUDA device NVIDIA GeForce RTX 2050
+2026-12-17T17:11:18 +19.5s Render complete
