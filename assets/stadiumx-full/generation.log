@@ -1,2 +1,15 @@
-2026-12-17T17:03:36 Full stadium build started
-2026-12-17T17:03:36 Pitch and markings complete
+2026-12-17T23:28:30 +0.0s Inspecting optimized stand file C:\Users\Lenovo\OneDrive\Desktop\project\stadiumx\assets\stadiumx-full\stadiumx_one_stand.blend
+2026-12-17T23:28:30 +0.1s Source verified: seat mesh verts=72576 faces=54432; crowd mesh verts=4000
+2026-12-17T23:28:30 +0.1s South Stand linked-mesh stand assembled
+2026-12-17T23:28:30 +0.1s East Stand linked-mesh stand assembled
+2026-12-17T23:28:30 +0.1s West Stand linked-mesh stand assembled
+2026-12-17T23:28:30 +0.1s Stages A-D complete: all four stands placed using shared mesh data
+2026-12-17T23:28:30 +0.2s Checkpoint saved after four stands
+2026-12-17T23:28:30 +0.4s Stage E pitch, markings and goals complete
+2026-12-17T23:28:30 +0.4s Roof bridges and screen assemblies complete
+2026-12-17T23:28:30 +0.4s Saving final scene before render
+2026-12-17T23:28:30 +0.5s Final scene saved bytes=1615532
+2026-12-17T23:28:32 +2.3s CUDA render start: NVIDIA GeForce RTX 2050
+2026-12-17T23:28:42 +11.9s Overview render complete bytes=1071908
+2026-12-17T23:28:44 +14.0s GLB export complete bytes=7485052
+2026-12-17T23:28:44 +14.0s FINAL seat_count=5184 mesh_objects=1055 object_count=1073 polygon_count=237472

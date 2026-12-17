@@ -1,0 +1,15 @@
+2026-12-18T01:03:55 +0.1s Opened existing full stadium
+2026-12-18T01:03:55 +0.1s Pitch bounding box world=((-60.7, -0.3, -34.0), (60.7, 2.55, 34.0)); center X/Z should be approximately 0
+2026-12-18T01:03:55 +0.1s North: pre-seat-bounds=((-40.72, 3.22, -41.0), (41.48, 24.76, -21.25)); inner=-21.25; target=-39.00; translation axis=2 delta=-17.75m; new seat bounds=((-40.72, 3.22, -58.75), (41.48, 24.76, -39.0)); object count=259
+2026-12-18T01:03:55 +0.1s South: pre-seat-bounds=((-41.48, 3.22, 21.25), (40.72, 24.76, 41.0)); inner=21.25; target=39.00; translation axis=2 delta=17.75m; new seat bounds=((-41.48, 3.22, 39.0), (40.72, 24.76, 58.75)); object count=259
+2026-12-18T01:03:55 +0.1s East: pre-seat-bounds=((21.25, 3.22, -40.72), (41.0, 24.76, 41.48)); inner=21.25; target=57.50; translation axis=0 delta=36.25m; new seat bounds=((57.5, 3.22, -40.72), (77.25, 24.76, 41.48)); object count=259
+2026-12-18T01:03:55 +0.1s West: pre-seat-bounds=((-41.0, 3.22, -41.48), (-21.25, 24.76, 40.72)); inner=-21.25; target=-57.50; translation axis=0 delta=-36.25m; new seat bounds=((-77.25, 3.22, -41.48), (-57.5, 24.76, 40.72)); object count=259
+2026-12-18T01:03:55 +0.1s Added 12 lightweight roof corner connectors
+2026-12-18T01:03:55 +0.2s Overview-only roof panel visibility disabled for 5 opaque panels; trusses/supports remain visible
+2026-12-18T01:03:55 +0.2s POST North seat bounds=((-40.72, 3.22, -58.75), (41.48, 24.76, -39.0))
+2026-12-18T01:03:55 +0.2s POST South seat bounds=((-41.48, 3.22, 39.0), (40.72, 24.76, 58.75))
+2026-12-18T01:03:55 +0.2s POST East seat bounds=((57.5, 3.22, -40.72), (77.25, 24.76, 41.48))
+2026-12-18T01:03:55 +0.2s POST West seat bounds=((-77.25, 3.22, -41.48), (-57.5, 24.76, 40.72))
+2026-12-18T01:03:55 +0.3s Corrected project saved bytes=1619249
+2026-12-18T01:03:56 +2.0s CUDA render start NVIDIA GeForce RTX 2050
+2026-12-18T01:04:07 +12.4s CUDA render complete bytes=1364668

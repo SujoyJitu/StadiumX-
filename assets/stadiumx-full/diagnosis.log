@@ -1,0 +1,89 @@
+
+=== ORIGINAL: C:\Users\Lenovo\OneDrive\Desktop\project\stadiumx\assets\stadiumx-full\stadiumx_full.blend ===
+Collections:
+  Cameras: objects=1, bounds=None
+  Cameras.001: objects=5, bounds=None
+  Collection: objects=1, bounds=((-9.24, -0.15, -9.24), (9.24, 0.04, 9.24), (18.48, 0.18, 18.48))
+  Crowd: objects=1, bounds=((-41.22, 4.7, -32.14), (40.4, 14.1, -26.66), (81.62, 9.4, 5.48))
+  East Stand: objects=259, bounds=((18.75, 1.15, -45.5), (52.5, 26.46, 48.12), (33.75, 25.31, 93.62))
+  Lighting: objects=3, bounds=None
+  North Stand: objects=76, bounds=((-42.0, 1.15, -43.52), (42.0, 26.46, -18.75), (84.0, 25.31, 24.77))
+  Pitch: objects=23, bounds=((-60.7, -0.3, -34.0), (60.7, 2.55, 34.0), (121.4, 2.85, 68.0))
+  Railings: objects=4, bounds=((-14.67, 2.96, -31.06), (14.67, 20.04, -20.94), (29.34, 17.07, 10.12))
+  Roof: objects=52, bounds=((-45.5, 13.76, -52.5), (48.12, 25.55, 43.0), (93.62, 11.79, 95.5))
+  Screens: objects=4, bounds=((-52.33, 0.8, -43.83), (52.33, 34.0, 43.83), (104.65, 33.2, 87.65))
+  Seats: objects=1, bounds=((-40.72, 3.22, -41.0), (41.48, 24.76, -21.25), (82.2, 21.54, 19.75))
+  South Stand: objects=259, bounds=((-48.12, 1.15, 18.75), (45.5, 26.46, 52.5), (93.62, 25.31, 33.75))
+  Structural Elements: objects=1, bounds=((-53.0, 1.0, -45.0), (53.0, 13.0, 45.0), (106.0, 12.0, 90.0))
+  VIP Sections: objects=1, bounds=((-49.5, 16.5, -39.0), (49.5, 19.5, 39.0), (99.0, 3.0, 78.0))
+  Walkways: objects=124, bounds=((-46.0, -0.18, -45.19), (46.0, 25.46, 6.0), (92.0, 25.64, 51.19))
+  West Stand: objects=259, bounds=((-52.5, 1.15, -48.12), (-18.75, 26.46, 45.5), (33.75, 25.31, 93.62))
+Major categorized components:
+  pitch: objects=28, bounds=((-60.7, -0.3, -34.0), (60.7, 2.55, 34.0), (121.4, 2.85, 68.0))
+  north: objects=1, bounds=((-40.72, 3.22, -41.0), (41.48, 24.76, -21.25), (82.2, 21.54, 19.75))
+  south: objects=259, bounds=((-48.12, 1.15, 18.75), (45.5, 26.46, 52.5), (93.62, 25.31, 33.75))
+  east: objects=259, bounds=((18.75, 1.15, -45.5), (52.5, 26.46, 48.12), (33.75, 25.31, 93.62))
+  west: objects=259, bounds=((-52.5, 1.15, -48.12), (-18.75, 26.46, 45.5), (33.75, 25.31, 93.62))
+  roof: objects=205, bounds=((-52.5, 13.76, -52.5), (52.5, 25.55, 52.5), (105.0, 11.79, 105.0))
+  seating: objects=4, bounds=((-41.48, 3.22, -41.48), (41.48, 24.76, 41.48), (82.96, 21.54, 82.96))
+  crowd: objects=4, bounds=((-41.22, 4.7, -41.22), (41.22, 14.1, 41.22), (82.44, 9.4, 82.44))
+Cameras:
+  East Stand: loc=(175.0, 72.0, 0.0) rot_deg=(90.0, -0.0, 110.4) lens=48.0 dir=(-0.937, -0.348, 0.0) dot_to_pitchcenter=0.9995
+  Full Stadium Overview: loc=(165.0, 145.0, -190.0) rot_deg=(132.1, -0.0, 128.2) lens=43.0 dir=(-0.583, -0.459, 0.671) dot_to_pitchcenter=1.0
+  North Stand: loc=(0.0, 72.0, -130.0) rot_deg=(-26.3, 180.0, 0.0) lens=48.0 dir=(-0.0, -0.444, 0.896) dot_to_pitchcenter=0.9994
+  North stand camera: loc=(12.0, 31.0, -105.0) rot_deg=(-13.5, -180.0, -40.6) lens=55.0 dir=(-0.152, -0.177, 0.973) dot_to_pitchcenter=0.9992
+  South Stand: loc=(0.0, 72.0, 130.0) rot_deg=(26.3, 0.0, 180.0) lens=48.0 dir=(-0.0, -0.444, -0.896) dot_to_pitchcenter=0.9994
+  West Stand: loc=(-175.0, 72.0, 0.0) rot_deg=(90.0, 0.0, -110.4) lens=48.0 dir=(0.937, -0.348, 0.0) dot_to_pitchcenter=0.9995
+Roof panel objects:
+  Corner roof bridge panels: loc=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) hidden_view=False hidden_render=False bounds=((-43.0, 24.45, -43.0), (43.0, 25.55, 43.0), (86.0, 1.1, 86.0))
+  East Stand | North canopy panel: loc=(43.0, 25.0, 0.0) rot=(0.0, -90.0, 0.0) hidden_view=False hidden_render=False bounds=((33.5, 24.5, -45.5), (52.5, 25.5, 45.5), (19.0, 1.0, 91.0))
+  North canopy panel: loc=(0.0, 25.0, -43.0) rot=(0.0, 0.0, 0.0) hidden_view=False hidden_render=False bounds=((-45.5, 24.5, -52.5), (45.5, 25.5, -33.5), (91.0, 1.0, 19.0))
+  South Stand | North canopy panel: loc=(-0.0, 25.0, 43.0) rot=(-0.0, 180.0, -0.0) hidden_view=False hidden_render=False bounds=((-45.5, 24.5, 33.5), (45.5, 25.5, 52.5), (91.0, 1.0, 19.0))
+  West Stand | North canopy panel: loc=(-43.0, 25.0, -0.0) rot=(-0.0, 90.0, 0.0) hidden_view=False hidden_render=False bounds=((-52.5, 24.5, -45.5), (-33.5, 25.5, 45.5), (19.0, 1.0, 91.0))
+Seat batch meshes=4; seat custom props on objects=0
+Diagnostic render backend=CUDA NVIDIA GeForce RTX 2050
+Diagnostic render file bytes=822797
+
+=== CANDIDATE: C:\Users\Lenovo\OneDrive\Desktop\project\stadiumx\assets\stadiumx-full\stadiumx_full_candidate.blend ===
+Collections:
+  Cameras: objects=1, bounds=None
+  Cameras.001: objects=6, bounds=None
+  Collection: objects=1, bounds=((-9.24, -0.15, -9.24), (9.24, 0.04, 9.24), (18.48, 0.18, 18.48))
+  Crowd: objects=1, bounds=((-41.22, 4.7, -32.14), (40.4, 14.1, -26.66), (81.62, 9.4, 5.48))
+  East Stand: objects=259, bounds=((18.75, 1.15, -45.5), (52.5, 26.46, 48.12), (33.75, 25.31, 93.62))
+  Lighting: objects=3, bounds=None
+  North Stand: objects=76, bounds=((-42.0, 1.15, -43.52), (42.0, 26.46, -18.75), (84.0, 25.31, 24.77))
+  Pitch: objects=23, bounds=((-60.7, -0.3, -34.0), (60.7, 2.55, 34.0), (121.4, 2.85, 68.0))
+  Railings: objects=4, bounds=((-14.67, 2.96, -31.06), (14.67, 20.04, -20.94), (29.34, 17.07, 10.12))
+  Roof: objects=52, bounds=((-45.5, 13.76, -52.5), (48.12, 25.55, 43.0), (93.62, 11.79, 95.5))
+  Screens: objects=4, bounds=((-52.33, 0.8, -43.83), (52.33, 34.0, 43.83), (104.65, 33.2, 87.65))
+  Seats: objects=1, bounds=((-40.72, 3.22, -41.0), (41.48, 24.76, -21.25), (82.2, 21.54, 19.75))
+  South Stand: objects=259, bounds=((-48.12, 1.15, 18.75), (45.5, 26.46, 52.5), (93.62, 25.31, 33.75))
+  Structural Elements: objects=1, bounds=((-53.0, 1.0, -45.0), (53.0, 13.0, 45.0), (106.0, 12.0, 90.0))
+  VIP Sections: objects=1, bounds=((-49.5, 16.5, -39.0), (49.5, 19.5, 39.0), (99.0, 3.0, 78.0))
+  Walkways: objects=124, bounds=((-46.0, -0.18, -45.19), (46.0, 25.46, 6.0), (92.0, 25.64, 51.19))
+  West Stand: objects=259, bounds=((-52.5, 1.15, -48.12), (-18.75, 26.46, 45.5), (33.75, 25.31, 93.62))
+Major categorized components:
+  pitch: objects=28, bounds=((-60.7, -0.3, -34.0), (60.7, 2.55, 34.0), (121.4, 2.85, 68.0))
+  north: objects=1, bounds=((-40.72, 3.22, -41.0), (41.48, 24.76, -21.25), (82.2, 21.54, 19.75))
+  south: objects=259, bounds=((-48.12, 1.15, 18.75), (45.5, 26.46, 52.5), (93.62, 25.31, 33.75))
+  east: objects=259, bounds=((18.75, 1.15, -45.5), (52.5, 26.46, 48.12), (33.75, 25.31, 93.62))
+  west: objects=259, bounds=((-52.5, 1.15, -48.12), (-18.75, 26.46, 45.5), (33.75, 25.31, 93.62))
+  roof: objects=205, bounds=((-52.5, 13.76, -52.5), (52.5, 25.55, 52.5), (105.0, 11.79, 105.0))
+  seating: objects=4, bounds=((-41.48, 3.22, -41.48), (41.48, 24.76, 41.48), (82.96, 21.54, 82.96))
+  crowd: objects=4, bounds=((-41.22, 4.7, -41.22), (41.22, 14.1, 41.22), (82.44, 9.4, 82.44))
+Cameras:
+  East Stand: loc=(175.0, 72.0, 0.0) rot_deg=(90.0, -0.0, 110.4) lens=48.0 dir=(-0.937, -0.348, 0.0) dot_to_pitchcenter=0.9995
+  Full Stadium Overview: loc=(165.0, 145.0, -190.0) rot_deg=(132.1, -0.0, 128.2) lens=43.0 dir=(-0.583, -0.459, 0.671) dot_to_pitchcenter=1.0
+  Full Stadium Overview Visual Fix: loc=(205.0, 185.0, -225.0) rot_deg=(130.1, -0.0, 130.0) lens=55.0 dir=(-0.586, -0.492, 0.644) dot_to_pitchcenter=1.0
+  North Stand: loc=(0.0, 72.0, -130.0) rot_deg=(-26.3, 180.0, 0.0) lens=48.0 dir=(-0.0, -0.444, 0.896) dot_to_pitchcenter=0.9994
+  North stand camera: loc=(12.0, 31.0, -105.0) rot_deg=(-13.5, -180.0, -40.6) lens=55.0 dir=(-0.152, -0.177, 0.973) dot_to_pitchcenter=0.9992
+  South Stand: loc=(0.0, 72.0, 130.0) rot_deg=(26.3, 0.0, 180.0) lens=48.0 dir=(-0.0, -0.444, -0.896) dot_to_pitchcenter=0.9994
+  West Stand: loc=(-175.0, 72.0, 0.0) rot_deg=(90.0, 0.0, -110.4) lens=48.0 dir=(0.937, -0.348, 0.0) dot_to_pitchcenter=0.9995
+Roof panel objects:
+  Corner roof bridge panels: loc=(0.0, 0.0, 0.0) rot=(0.0, 0.0, 0.0) hidden_view=False hidden_render=True bounds=((-43.0, 24.45, -43.0), (43.0, 25.55, 43.0), (86.0, 1.1, 86.0))
+  East Stand | North canopy panel: loc=(43.0, 25.0, 0.0) rot=(0.0, -90.0, 0.0) hidden_view=False hidden_render=True bounds=((33.5, 24.5, -45.5), (52.5, 25.5, 45.5), (19.0, 1.0, 91.0))
+  North canopy panel: loc=(0.0, 25.0, -43.0) rot=(0.0, 0.0, 0.0) hidden_view=False hidden_render=True bounds=((-45.5, 24.5, -52.5), (45.5, 25.5, -33.5), (91.0, 1.0, 19.0))
+  South Stand | North canopy panel: loc=(-0.0, 25.0, 43.0) rot=(-0.0, 180.0, -0.0) hidden_view=False hidden_render=True bounds=((-45.5, 24.5, 33.5), (45.5, 25.5, 52.5), (91.0, 1.0, 19.0))
+  West Stand | North canopy panel: loc=(-43.0, 25.0, -0.0) rot=(-0.0, 90.0, 0.0) hidden_view=False hidden_render=True bounds=((-52.5, 24.5, -45.5), (-33.5, 25.5, 45.5), (19.0, 1.0, 91.0))
+Seat batch meshes=4; seat custom props on objects=0
