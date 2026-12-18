@@ -1,3 +1,5 @@
+import AuthNavActions from "@/components/auth/AuthNavActions";
+
 const matches = [
   { home: "Arsenal", away: "Chelsea", initials: ["ARS", "CHE"], date: "SAT, 18 MAY · 17:30", venue: "Emirates Stadium", price: "£84", tint: "red" },
   { home: "Real Madrid", away: "Barcelona", initials: ["RMA", "BAR"], date: "SUN, 19 MAY · 20:00", venue: "Santiago Bernabéu", price: "€120", tint: "gold" },
@@ -30,7 +32,7 @@ export default function Home() {
     <header className="site-header"><nav className="nav-shell" aria-label="Main navigation">
       <a className="brand" href="#home" aria-label="StadiumX home"><Mark/><span>stadium<span className="brand-x">X</span></span></a>
       <div className="nav-links"><a className="active" href="#home">Home</a><a href="#matches">Matches</a><a href="#experience">Explore Stadium</a><a href="#about">About</a></div>
-      <div className="nav-actions"><a className="login-link" href="mailto:hello@stadiumx.com">Contact</a><a className="button button-small" href="#matches">Find a match <Arrow/></a></div>
+      <AuthNavActions />
     </nav></header>
     <main id="main-content">
       <section className="hero" id="home"><div className="hero-photo"/><div className="hero-shade"/><div className="hero-inner">
