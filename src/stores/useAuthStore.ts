@@ -9,6 +9,8 @@ const nameFromEmail = (email: string) => {
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   status: "logged-out",
-  signInDemo: (email) => set({ user: { email, name: nameFromEmail(email) }, status: "logged-in" }),
-  signOut: () => set({ user: null, status: "logged-out" }),
+  authMode: null,
+  signInDemo: (email) => set({ user: { id: null, email, name: nameFromEmail(email) }, status: "logged-in", authMode: "prototype" }),
+  setSupabaseUser: (user) => set({ user, status: user ? "logged-in" : "logged-out", authMode: user ? "supabase" : null }),
+  signOut: () => set({ user: null, status: "logged-out", authMode: null }),
 }));

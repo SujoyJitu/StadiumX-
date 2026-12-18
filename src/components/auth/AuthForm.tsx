@@ -4,12 +4,14 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { createClient } from "@/lib/supabase/client";
 
 type AuthFormProps = { mode: "login" | "register" };
 
 export default function AuthForm({ mode }: AuthFormProps) {
   const isRegister = mode === "register";
   const signInDemo = useAuthStore((state) => state.signInDemo);
+  const setSupabaseUser = useAuthStore((state) => state.setSupabaseUser);
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,14 +23,45 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError("Enter a valid email address."); return; }
+    const normalizedEmail = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) { setError("Enter a valid email address."); return; }
     if (password.length < 8) { setError("Use a password with at least 8 characters."); return; }
     if (isRegister && password !== confirmPassword) { setError("Your passwords do not match."); return; }
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    signInDemo(email.trim());
-    setLoading(false);
-    router.push("/profile");
+    try {
+      const supabase = createClient();
+      if (!supabase) {
+        await new Promise((resolve) => setTimeout(resolve, 450));
+        signInDemo(normalizedEmail);
+        router.push("/profile");
+        return;
+      }
+
+      if (isRegister) {
+        const { data, error: authError } = await supabase.auth.signUp({
+          email: normalizedEmail,
+          password,
+          options: { data: { full_name: normalizedEmail.split("@")[0] } },
+        });
+        if (authError) throw authError;
+        if (!data.session) {
+          setError("Check your email to confirm your account, then sign in.");
+          return;
+        }
+        const authUser = data.user;
+        if (authUser) setSupabaseUser({ id: authUser.id, email: authUser.email ?? normalizedEmail, name: typeof authUser.user_metadata.full_name === "string" ? authUser.user_metadata.full_name : normalizedEmail.split("@")[0] });
+      } else {
+        const { data, error: authError } = await supabase.auth.signInWithPassword({ email: normalizedEmail, password });
+        if (authError) throw authError;
+        const authUser = data.user;
+        if (authUser) setSupabaseUser({ id: authUser.id, email: authUser.email ?? normalizedEmail, name: typeof authUser.user_metadata.full_name === "string" ? authUser.user_metadata.full_name : normalizedEmail.split("@")[0] });
+      }
+      router.push("/profile");
+    } catch (authError) {
+      setError(authError instanceof Error ? authError.message : "Unable to complete sign in. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return <section className="auth-card" aria-labelledby="auth-title">

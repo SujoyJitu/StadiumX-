@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AuthSessionSync from "@/components/auth/AuthSessionSync";
 
 export const metadata: Metadata = {
   title: "StadiumX — Find your perfect seat",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><AuthSessionSync />{children}</body>
     </html>
   );
 }
